@@ -14,7 +14,8 @@
  * from *.api.php files on one hooks.md page, and the event names, the
  * constants of classes named Events or *Events, on one events.md page. Both
  * are written next to the API pages' directory (docs/hooks.md for docs/api),
- * so the docs site lists them at the top level.
+ * so the docs site lists them at the top level. It also writes a .nav.yml that
+ * titles the API section "API reference" for the awesome-nav plugin.
  *
  * Run it from the project's root, which has the module's *.info.yml file, or
  * pass the module's machine name.
@@ -215,6 +216,10 @@ foreach ($pages as $newPath => $markdown) {
   }
   file_put_contents("$root/$newPath", $markdown);
 }
+// Titles the section "API reference" rather than the directory's name ("Api")
+// with awesome-nav, which Zensical has built in. MkDocs ignores it without the
+// plugin.
+file_put_contents("$dir/.nav.yml", "title: API reference\n");
 
 // Remove the directories left empty.
 $directories = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST);
