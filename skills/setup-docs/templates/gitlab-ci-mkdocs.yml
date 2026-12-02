@@ -9,7 +9,7 @@ mkdocs:
   stage: build
   image: python:3-slim
   script:
-    - pip install mkdocs-material
+    - pip install mkdocs-material 'mkdocs-awesome-nav~=3.3'
     - mkdocs build --strict --no-directory-urls --site-dir public
   artifacts:
     expose_as: 'Docs preview'
@@ -24,3 +24,11 @@ mkdocs:
         - .gitlab-ci.yml
         - docs/**/*
         - mkdocs.yml
+
+# The templates' pages job only installs mkdocs-material. awesome-nav reads the
+# .nav.yml files in docs/, such as a section's title. Zensical, Material for
+# MkDocs' successor, has awesome-nav built in.
+# @todo Remove once drupal.org's pages job builds with Zensical.
+pages:
+  before_script:
+    - pip install 'mkdocs-awesome-nav~=3.3'

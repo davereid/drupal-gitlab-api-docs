@@ -43,6 +43,7 @@ final class DrupalGitlabApiDocsTest extends TestCase {
 
     $index = $this->readPage('api/index.md');
     $this->assertStringStartsWith("# API reference\n", $index);
+    $this->assertStringEqualsFile("$this->module/docs/api/.nav.yml", "title: API reference\n");
     $this->assertStringContainsString("#### Hooks\n\n| Hook ", $index);
     $this->assertStringContainsString('(./../hooks.md#hook_example_type_alter)', $index);
     $this->assertStringContainsString('[`ExampleEvents`](./../events.md)', $index);
