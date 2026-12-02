@@ -21,11 +21,15 @@ api-docs:
 # script needs (it uses bash), after api-docs has generated the API reference.
 # Adds the PHP paths to the template's rules, so code changes also republish
 # the docs.
+# Installs awesome-nav, which the templates' pages job doesn't, as
+# gitlab-ci-mkdocs.yml explains: this job replaces its pages job.
 # @todo Re-check these rules against include.drupalci.main.yml's pages job
 #   when updating the templates' version.
 pages:
   needs:
     - job: api-docs
+  before_script:
+    - pip install 'mkdocs-awesome-nav~=3.3'
   rules:
     - !reference [.skip-pages-rule]
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_PIPELINE_SOURCE == "push" && $CI_PROJECT_ROOT_NAMESPACE == "project"

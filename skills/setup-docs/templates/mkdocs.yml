@@ -8,7 +8,15 @@ theme:
     repo: fontawesome/brands/gitlab
   features:
     - content.action.edit
+    # Clicking a section opens its index.md.
+    - navigation.indexes
 markdown_extensions:
   - admonition
   - pymdownx.details
   - pymdownx.superfences
+# awesome-nav reads a .nav.yml in a docs folder, such as a section title, and
+# still finds pages automatically. Listing plugins replaces MkDocs' default,
+# so search is listed too.
+plugins:
+  - search
+  - awesome-nav
