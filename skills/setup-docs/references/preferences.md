@@ -1,9 +1,9 @@
 # Preferences
 
-The choices `setup-docs` makes, which the user can set once instead of answering every time. Answers are saved in `~/.config/maintainer-skills/preferences.json` (or under `$XDG_CONFIG_HOME`), a file other maintainer skills share. Read and write it only with `scripts/prefs.py`:
+The choices `setup-docs` makes, which the user can set once instead of answering every time. Answers are saved in `~/.config/maintainer-skills/preferences.toml` (or under `$XDG_CONFIG_HOME`), a file other maintainer skills share:
 
-- `scripts/prefs.py --project <id> get drupalorg.docs.mkdocs` prints the project's value if it has one, the user's otherwise, or `unset`. The project's id is its repository's host and path, from `git remote get-url origin`, e.g. `git.drupalcode.org/project/helper`.
-- `scripts/prefs.py set drupalorg.docs.mkdocs true` saves an answer for all projects, and `scripts/prefs.py --project <id> set drupalorg.docs.mkdocs false` for this project only. Saving for one project is how a project opts out of something the user otherwise wants.
+- `scripts/prefs.py --project <id> get drupalorg.docs.mkdocs` prints the project's value if it has one, the user's otherwise, or `unset`. The project's id is its repository's host and path, from `git remote get-url origin`, e.g. `git.drupalcode.org/project/helper`. `scripts/prefs.py path` prints the file's path. Reading it needs Python 3.11 or later.
+- To save an answer, edit the file, keeping its comments, and create it if it doesn't exist: `mkdocs = true` under `[drupalorg.docs]` for all projects, or under `[projects."<id>".drupalorg.docs]` for this project only. Then run `scripts/prefs.py show` to check it still parses. Saving for one project is how a project opts out of something the user otherwise wants.
 
 
 ## How to ask
